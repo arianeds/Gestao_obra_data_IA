@@ -11,6 +11,16 @@ df = pd.read_excel("dashboard_obras.xlsx")
 def formatar_reais(valor):
     return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
+def formatar_percentual(valor):
+    return f"{valor:.1f}%".replace(".", ",")
+
+def formatar_reais_curto(valor):
+    if abs(valor) >= 1_000_000:
+        return f"R$ {valor / 1_000_000:.2f} mi".replace(".", ",")
+    if abs(valor) >= 1_000:
+        return f"R$ {valor / 1_000:.1f} mil".replace(".", ",")
+    return formatar_reais(valor)
+
 col_filtro1, col_filtro2 = st.columns(2)
 
 with col_filtro1:
@@ -86,17 +96,20 @@ col5, col6, col7, col8 = st.columns(4)
 
 col5.metric(
     "Orçamento Total",
-    formatar_reais(orcamento_total)
+    formatar_reais_curto(orcamento_total),
+    help=formatar_reais(orcamento_total)
 )
 
 col6.metric(
     "Custo Atual Total",
-    formatar_reais(custo_total)
+    formatar_reais_curto(custo_total),
+    help=formatar_reais(custo_total)
 )
 
 col7.metric(
     "Orçamento Restante",
-    formatar_reais(orcamento_restante)
+    formatar_reais_curto(orcamento_restante),
+    help=formatar_reais(orcamento_restante)
 )
 
 col8.metric(
@@ -107,37 +120,19 @@ col8.metric(
 st.subheader("Detalhamento das Obras")
 
 st.dataframe(
-    df,
+    df.style.format(formatar_reais, subset=["orcamento", "custo_atual"]).format(formatar_percentual, subset=["percentual_planejado", "percentual_executado", "percentual_custo", "desvio_custo_execucao"]),
     use_container_width=True,
     hide_index=True,
     column_config={
         "obra": "Obra",
         "cidade": "Cidade",
         "construtora": "Construtora",
-        "orcamento": st.column_config.NumberColumn(
-            "Orçamento",
-            format="R$ %.2f"
-        ),
-        "custo_atual": st.column_config.NumberColumn(
-            "Custo Atual",
-            format="R$ %.2f"
-        ),
-        "percentual_planejado": st.column_config.NumberColumn(
-            "Planejado",
-            format="%.1f%%"
-        ),
-        "percentual_executado": st.column_config.NumberColumn(
-            "Executado",
-            format="%.1f%%"
-        ),
-        "percentual_custo": st.column_config.NumberColumn(
-            "Custo",
-            format="%.1f%%"
-        ),
-        "desvio_custo_execucao": st.column_config.NumberColumn(
-            "Desvio Custo x Execução",
-            format="%.1f%%"
-        ),
+        "orcamento": "Orçamento",
+        "custo_atual": "Custo Atual",
+        "percentual_planejado": "Planejado",
+        "percentual_executado": "Executado",
+        "percentual_custo": "Custo",
+        "desvio_custo_execucao": "Desvio Custo x Execução",
         "situacao_prazo": "Situação Prazo",
         "situacao_custo": "Situação Custo",
         "risco": "Risco"
@@ -199,7 +194,7 @@ obras_risco_alto = df[df["risco"] == "Alto"][[
 ]]
 
 st.dataframe(
-    obras_risco_alto,
+    obras_risco_alto.style.format(formatar_percentual, subset=["percentual_custo"]),
     use_container_width=True,
     hide_index=True,
     column_config={
@@ -212,10 +207,7 @@ st.dataframe(
             max_value=100,
             format="%d%%"
         ),
-        "percentual_custo": st.column_config.NumberColumn(
-            "Custo",
-            format="%.1f%%"
-        ),
+        "percentual_custo": "Custo",
         "situacao_prazo": "Situação Prazo",
         "situacao_custo": "Situação Custo"
     }
