@@ -1,0 +1,11 @@
+﻿obra,construtora,cidade,orcamento,custo_atual,data_inicio,data_prevista,percentual_planejado,percentual_executado,status,desvio_execucao,desvio_custo,percentual_desvio_custo,situacao_custo,situacao_prazo,risco,orcamento_restante,percentual_custo,desvio_custo_execucao,atencao_custo
+Condominio Horizonte,Construtora Alfa,Balneario Camboriu,4200000,3990000,2026-01-25,2027-04-15,42,35,Em andamento,-7,2520000.0,60.0,Acima do esperado,Atrasada,Alto,210000,95.0,60.0,Atenção
+Residencial Central,Construtora Gamma,Porto Alegre,2100000,2260000,2026-03-01,2026-10-30,75,61,Em andamento,-14,979000.0,46.61904761904762,Acima do esperado,Atrasada,Alto,-160000,107.61904761904762,46.61904761904762,Atenção
+Edificio Vista Mar,Construtora Alfa,Tramandai,3200000,3010000,2026-01-15,2027-02-15,55,54,Em andamento,-1,1282000.0,40.0625,Acima do esperado,Atrasada,Alto,190000,94.0625,40.0625,Atenção
+Edificio Parque Norte,Construtora Gamma,Joinville,3500000,2870000,2026-01-05,2027-03-10,48,43,Em andamento,-5,1365000.0,39.0,Acima do esperado,Atrasada,Alto,630000,82.0,39.0,Atenção
+Residencial Costa Sul,Construtora Beta,Capao da Canoa,1800000,1720000,2026-02-05,2026-11-30,70,58,Em andamento,-12,676000.0,37.55555555555555,Acima do esperado,Atrasada,Alto,80000,95.55555555555556,37.55555555555556,Atenção
+Residencial Lagoa,Construtora Delta,Florianopolis,2800000,2490000,2026-02-15,2027-01-20,60,60,Em andamento,0,810000.0,28.92857142857143,Acima do esperado,No prazo,Médio,310000,88.92857142857142,28.928571428571416,Atenção
+Residencial Brisa,Construtora Delta,Itajai,1950000,1840000,2026-03-10,2026-12-10,68,66,Em andamento,-2,553000.0,28.358974358974358,Acima do esperado,Atrasada,Alto,110000,94.35897435897435,28.35897435897435,Atenção
+Residencial Atlantico,Construtora Alfa,Torres,2500000,2180000,2026-01-10,2026-12-20,65,62,Em andamento,-3,630000.0,25.2,Acima do esperado,Atrasada,Alto,320000,87.2,25.200000000000003,Atenção
+Residencial Sol Nascente,Construtora Beta,Itapema,1700000,1530000,2026-02-20,2026-11-15,73,72,Em andamento,-1,306000.0,18.0,Acima do esperado,Atrasada,Alto,170000,90.0,18.0,Atenção
+Condominio Dunas,Construtora Beta,Garopaba,1500000,1210000,2026-01-20,2026-09-30,82,84,Em andamento,2,-50000.0,-3.3333333333333335,Dentro do esperado,No prazo,Baixo,290000,80.66666666666666,-3.333333333333343,Normal
